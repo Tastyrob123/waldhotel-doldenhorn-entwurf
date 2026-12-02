@@ -1,0 +1,727 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Konzept · Waldhotel Doldenhorn · Tasty Studios</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#04220f">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alegreya:wght@700&family=Cardo:wght@700&family=DM+Mono:wght@500&family=EB+Garamond:wght@600;700&family=Frank+Ruhl+Libre:wght@700&family=Playfair+Display:wght@700&family=Source+Sans+3:wght@400;600&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" rel="stylesheet">
+<style>
+/* Konzept-Board Waldhotel Doldenhorn · Tasty Studios. Arbeitsblatt für Robert, nicht die Website. */
+
+/* ---------- Farben: gemessen am Material des Hauses (Fundstellen im Abschnitt «Zwei Farbwelten») ---------- */
+:root{
+  --tanne:#004a1f; --nacht:#04220f; --gruen-web:#0a722f;
+  --papier:#e3e3d1; --papier2:#d9dac8; --hell:#f3f2e6;
+  --braun:#481f00; --text:#2c1605; --arve:#c8a878; --gold:#b89850; --bernstein:#f0a000;
+  --blau:#0d1621; --salon:#505868;
+  --titel:'Source Serif 4','Iowan Old Style',Georgia,serif;
+  --lese:'Source Sans 3',-apple-system,'Helvetica Neue',Arial,sans-serif;
+  --mono:'DM Mono',ui-monospace,Menlo,monospace;
+  --rand:clamp(20px,4.6vw,76px); --aus:cubic-bezier(.16,1,.3,1);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font:400 18px/1.6 var(--lese);color:var(--text);background:var(--hell);-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3{font-family:var(--titel);font-weight:700;line-height:1.1;margin:0;letter-spacing:-.005em}
+p{margin:0 0 1em}
+.w{max-width:1320px;margin:0 auto;padding-inline:var(--rand)}
+
+/* ---------- Flächen: dunkel und hell im Wechsel, das Streifenpapier des Hausmagazins Ton in Ton ---------- */
+.fl{padding-block:clamp(56px,7vw,104px);position:relative}
+.fl--papier{background:repeating-linear-gradient(90deg,var(--papier) 0 2px,var(--papier2) 2px 4px)}
+.fl--hell{background:var(--hell)}
+.fl--tanne{background:var(--tanne) repeating-linear-gradient(90deg,rgba(255,255,255,.04) 0 1px,transparent 1px 5px);color:#eef0e2}
+.fl--nacht{background:var(--nacht) repeating-linear-gradient(90deg,rgba(255,255,255,.028) 0 1px,transparent 1px 5px);color:#eef0e2}
+.fl--tanne h2,.fl--nacht h2,.fl--tanne h3,.fl--nacht h3{color:#fff}
+
+/* ---------- Schrift ---------- */
+.d1{font-size:clamp(2.5rem,5.6vw,5rem)}
+.d2{font-size:clamp(2rem,3.9vw,3.4rem);color:var(--braun)}
+.d3{font-size:clamp(1.35rem,2vw,1.8rem);color:var(--braun)}
+.ton{color:var(--gruen-web)} .fl--tanne .ton,.fl--nacht .ton{color:var(--arve)}
+.lauf{max-width:62ch}
+.klein{font-size:15.5px;line-height:1.5;opacity:.86}
+.quelle{font:500 12px/1.5 var(--mono);letter-spacing:.06em;text-transform:uppercase;opacity:.72;margin-top:10px}
+.zitat{font:600 clamp(1.4rem,2.5vw,2.15rem)/1.28 var(--titel);margin:0;max-width:26ch}
+.mein{background:rgba(184,152,80,.26);padding:0 .25em;border-radius:4px}
+
+/* Kapitelzeile: Nummer in der Titelschrift, Strich, Wort */
+.kap{display:flex;align-items:center;gap:16px;font:700 1.25rem/1 var(--titel);color:var(--gruen-web);margin:0 0 22px}
+.kap i{flex:0 0 64px;height:2px;background:currentColor;opacity:.55}
+.fl--tanne .kap,.fl--nacht .kap{color:var(--arve)}
+
+/* ---------- Knopf mit Tiefe: Pille, Lichtkante oben, Schattenkante unten, runder Knauf mit Pfeil ---------- */
+.kn{display:inline-flex;align-items:center;gap:14px;white-space:nowrap;height:54px;padding:0 7px 0 26px;border-radius:999px;border:0;cursor:pointer;text-decoration:none;
+  font:500 12px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:#f3f2e6;
+  background:linear-gradient(180deg,#0b6a30 0%,#00501f 48%,#003a17 100%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.28),inset 0 -2px 0 rgba(0,0,0,.34),0 10px 22px -10px rgba(0,40,15,.7);transition:transform .35s cubic-bezier(.32,.72,0,1)}
+.kn:hover{transform:translateY(-2px)} .kn:active{transform:translateY(1px)}
+.kn i{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(180deg,#fbfaf0,#dcdcc8);box-shadow:inset 0 1px 0 #fff,inset 0 -2px 0 rgba(0,0,0,.16)}
+.kn i svg{width:15px;height:15px;stroke:var(--tanne);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.kn--hell{color:var(--braun);background:linear-gradient(180deg,#fbfaf0 0%,#ecebd9 50%,#d7d6c0 100%);box-shadow:inset 0 1px 0 #fff,inset 0 -2px 0 rgba(0,0,0,.16),0 10px 22px -12px rgba(0,0,0,.6)}
+.kn--hell i{background:linear-gradient(180deg,#0b6a30,#003a17);box-shadow:inset 0 1px 0 rgba(255,255,255,.3),inset 0 -2px 0 rgba(0,0,0,.35)}
+.kn--hell i svg{stroke:#f3f2e6}
+.kn-reihe{display:flex;flex-wrap:wrap;gap:14px;margin-top:26px}
+
+/* Wahl-Tasten für die Fragen: flach, hell, feine Kante; gewählt = dunkel */
+.wahl{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 6px}
+.wahl button{min-width:74px;height:58px;padding:0 22px;border-radius:16px;border:1px solid rgba(72,31,0,.22);background:linear-gradient(180deg,#fbfaf0,#e9e8d6);
+  font:700 1.25rem/1 var(--titel);color:var(--braun);cursor:pointer;box-shadow:inset 0 1px 0 #fff,0 2px 0 rgba(72,31,0,.12)}
+.wahl button[aria-pressed=true]{background:linear-gradient(180deg,#0b6a30,#003a17);color:#fff;border-color:var(--gold);box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 0 0 3px rgba(184,152,80,.25)}
+
+/* ---------- Bildrahmen: doppelter Rand mit feiner Innenlinie; Namensschild in der ausgeschnittenen Ecke ---------- */
+.rahmen{display:block;padding:7px;border-radius:30px;background:linear-gradient(180deg,#fbfaf0,#deddc9);box-shadow:0 26px 50px -30px rgba(40,20,0,.6);position:relative}
+.rahmen>span{display:block;height:100%;border-radius:24px;overflow:hidden;position:relative;outline:1px solid rgba(72,31,0,.22);outline-offset:-1px}
+.rahmen img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.fl--tanne .rahmen,.fl--nacht .rahmen{background:linear-gradient(180deg,#0b5a2a,#033216);box-shadow:0 30px 60px -30px #000}
+.kerbe{position:absolute;left:0;bottom:0;background:var(--hell);color:var(--braun);font:700 1.1rem/1 var(--titel);padding:13px 20px 12px 16px;border-radius:0 18px 0 0}
+.fl--tanne .kerbe,.fl--nacht .kerbe{background:var(--tanne);color:#fff}
+.frei{display:block;border-radius:24px;overflow:hidden;box-shadow:0 24px 48px -28px rgba(40,20,0,.65)}
+.frei img{width:100%;height:100%;object-fit:cover}
+.unter{text-align:center;font:700 1.15rem/1.2 var(--titel);color:var(--braun);margin-top:14px}
+.unter small{display:block;font:400 15px/1.4 var(--lese);opacity:.8;margin-top:4px}
+.v-32{aspect-ratio:3/2}.v-43{aspect-ratio:4/3}.v-45{aspect-ratio:4/5}.v-169{aspect-ratio:16/9}.v-11{aspect-ratio:1}
+
+/* ---------- Raster ---------- */
+.zwei{display:grid;grid-template-columns:1fr 1fr;gap:clamp(26px,4vw,64px);align-items:center}
+.zwei--o{align-items:start}
+.drei{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(16px,2vw,28px)}
+.vier{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(14px,1.6vw,24px)}
+.fuenf{display:grid;grid-template-columns:repeat(5,1fr);gap:clamp(10px,1.2vw,18px)}
+.kopfzeile{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(24px,4vw,70px);align-items:end;margin-bottom:clamp(28px,3.4vw,48px)}
+.linie{height:1px;background:currentColor;opacity:.25;margin:clamp(26px,3vw,40px) 0}
+
+/* ---------- Einblenden: Text und Bild kommen von unten (nur wenn das Skript läuft) ---------- */
+.js [data-r]{opacity:0;transform:translateY(30px);transition:opacity 1.1s var(--aus),transform 1.3s var(--aus);transition-delay:calc(var(--i,0)*90ms)}
+.js [data-r].da{opacity:1;transform:none}
+
+/* ---------- Leiste oben: schmale Insel ---------- */
+.insel{position:fixed;z-index:20;top:14px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:22px;height:58px;padding:0 8px 0 20px;border-radius:999px;
+  background:linear-gradient(180deg,#0a5a29,#01391a);box-shadow:inset 0 1px 0 rgba(255,255,255,.2),inset 0 -2px 0 rgba(0,0,0,.35),0 16px 34px -18px #000;max-width:calc(100vw - 24px)}
+.tannen{display:block;fill:currentColor}
+.marke-l{flex:none;display:flex;align-items:center;gap:11px;text-decoration:none;color:#e2e3d7}
+.marke-l .tannen{height:32px;width:auto}
+.marke-l b{font:700 1.02rem/1 var(--titel);letter-spacing:.01em;white-space:nowrap;color:#fff}
+.insel nav{display:flex;gap:20px}
+.insel nav a{font:500 11.5px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:#e9ecd9;text-decoration:none;white-space:nowrap}
+.insel .kn{height:42px;padding:0 5px 0 18px;font-size:11px}.insel .kn i{width:32px;height:32px}
+
+/* ---------- Kopf des Boards ---------- */
+.kopf{padding-top:clamp(120px,13vw,176px)}
+.kopf h1 span{display:block}
+.kopf__u{display:grid;grid-template-columns:1.25fr 1fr;gap:clamp(24px,4vw,70px);align-items:end;margin-top:28px}
+
+/* ---------- Funde: Bild mit Satz daneben, im Wechsel ---------- */
+.fund{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(22px,2.6vw,40px)}
+.fund h3{margin:18px 0 8px}
+
+/* ---------- Auftakt-Proben: A Näherkommen, B Streifen ---------- */
+.probe{position:relative;aspect-ratio:16/9;border-radius:26px;overflow:hidden;background:var(--nacht);box-shadow:0 30px 60px -30px #000}
+.probe img.b{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;will-change:transform,opacity}
+.anflug img.b{opacity:0}
+.anflug img.b:nth-of-type(3){opacity:1}
+.anflug.laeuft img.b:nth-of-type(1){transform-origin:38% 50%;animation:an1 2.7s cubic-bezier(.45,0,.2,1) both}
+.anflug.laeuft img.b:nth-of-type(2){transform-origin:52% 44%;animation:an2 2.7s cubic-bezier(.45,0,.2,1) both}
+.anflug.laeuft img.b:nth-of-type(3){transform-origin:50% 46%;animation:an3 2.7s cubic-bezier(.45,0,.2,1) both}
+@keyframes an1{0%{opacity:1;transform:scale(1)}30%{opacity:1}52%{opacity:0}100%{opacity:0;transform:scale(1.7)}}
+@keyframes an2{0%{opacity:0;transform:scale(.8)}26%{opacity:0}50%{opacity:1}70%{opacity:1}90%{opacity:0}100%{opacity:0;transform:scale(1.42)}}
+@keyframes an3{0%{opacity:0;transform:scale(.84)}62%{opacity:0}92%{opacity:1}100%{opacity:1;transform:scale(1)}}
+.probe__t{position:absolute;left:5%;bottom:8%;color:#fff;font:700 clamp(1.5rem,3.6vw,3.3rem)/1.08 var(--titel);text-shadow:0 2px 26px rgba(0,0,0,.75),0 1px 3px rgba(0,0,0,.6)}
+.probe__t span{display:block;overflow:hidden;padding-bottom:.08em}
+.probe__t span b{display:block;font-weight:700}
+.laeuft .probe__t span b{animation:hoch 1.25s var(--aus) both;animation-delay:calc(2.25s + var(--i)*90ms)}
+.streifen.laeuft .probe__t span b{animation-delay:calc(1.15s + var(--i)*90ms)}
+@keyframes hoch{from{transform:translateY(110%)}to{transform:none}}
+.streifen i{position:absolute;left:0;width:100%;height:12.6%;top:calc(var(--n)*12.5%);background:var(--tanne);transform:translateX(0)}
+.streifen i:nth-of-type(even){background:#01421c}
+.streifen:not(.laeuft) i{transform:translateX(-101%)}
+.streifen.laeuft i{animation:weg 1.15s cubic-bezier(.7,0,.2,1) both;animation-delay:calc(.25s + var(--n)*70ms)}
+.streifen.laeuft i:nth-of-type(even){animation-name:weg2}
+@keyframes weg{to{transform:translateX(-101%)}} @keyframes weg2{to{transform:translateX(101%)}}
+.streifen .marke{position:absolute;left:50%;top:50%;width:min(16%,120px);transform:translate(-50%,-50%);opacity:0;color:#e2e3d7}
+.streifen .marke .tannen{width:100%;height:auto}
+.streifen.laeuft .marke{animation:marke 1.1s ease both}
+@keyframes marke{0%{opacity:1}55%{opacity:1}100%{opacity:0}}
+.nochmal{margin-top:14px;background:none;border:0;padding:0;font:500 12px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:inherit;cursor:pointer;text-decoration:underline;text-underline-offset:5px}
+
+/* ---------- Der Tag: fünf Stationen, jede mit Namensschild ---------- */
+.tag .rahmen{aspect-ratio:3/4}
+.tag p{font-size:16px;margin:14px 4px 0}
+
+/* ---------- Küche: drei Räume, jeder in seiner Farbe und anders ausgelegt ---------- */
+.raum{border-radius:30px;overflow:hidden;color:#fff;display:grid;margin-top:clamp(18px,2vw,28px)}
+.raum h3{color:#fff;font-size:clamp(1.6rem,2.6vw,2.4rem)}
+.raum p{max-width:44ch;margin:12px 0 0;opacity:.94}
+.raum--blau{background:var(--blau);grid-template-columns:1.25fr 1fr}
+.raum--gruen{background:var(--tanne);grid-template-columns:1fr 1fr 1.1fr}
+.raum--holz{background:#3a1c05;grid-template-columns:1fr 1.25fr}
+.raum>div{padding:clamp(24px,3.4vw,52px);align-self:center}
+.raum img{width:100%;height:100%;object-fit:cover;min-height:300px}
+
+/* ---------- Wärme-Leiter: grosse Zahlen ---------- */
+.leiter{display:flex;flex-wrap:wrap;gap:clamp(8px,1.4vw,22px);align-items:baseline;border-top:1px solid rgba(255,255,255,.3);border-bottom:1px solid rgba(255,255,255,.3);padding:18px 0 10px;margin:26px 0}
+.leiter button{background:none;border:0;color:#fff;opacity:.42;cursor:pointer;font:700 clamp(2.6rem,7.4vw,6.6rem)/1 var(--titel);padding:0 4px;transition:opacity .4s}
+.leiter button[aria-pressed=true]{opacity:1;color:var(--arve)}
+.leiter__a h3{font-size:clamp(1.5rem,2.4vw,2.1rem)}
+
+/* ---------- Namen als Laufband: ein Zug mit zwei gleichen Hälften ---------- */
+.band{overflow:hidden;border-top:1px solid rgba(72,31,0,.25);border-bottom:1px solid rgba(72,31,0,.25);padding:16px 0;margin-top:clamp(28px,3vw,44px)}
+.band div{display:flex;gap:44px;width:max-content;animation:zug 70s linear infinite}
+.band span{font:700 1.3rem/1 var(--titel);color:var(--braun);white-space:nowrap}
+.band span small{font:400 15px/1 var(--lese);opacity:.75;margin-left:10px}
+@keyframes zug{to{transform:translateX(-50%)}}
+
+/* ---------- Band zum Blättern: grosse Karten, Datum im Namensschild ---------- */
+.blaetter{display:flex;gap:22px;overflow-x:auto;scroll-snap-type:x proximity;padding:6px var(--rand) 28px;margin-inline:calc(var(--rand)*-1);scrollbar-width:thin}
+.karte{flex:0 0 min(430px,82vw);scroll-snap-align:center;background:linear-gradient(180deg,#fbfaf0,#e6e5d2);border-radius:28px;padding:10px 10px 24px;color:var(--text);box-shadow:0 5px 0 rgba(0,0,0,.25),0 30px 50px -30px #000}
+.karte .b{aspect-ratio:3/2;border-radius:20px;overflow:hidden;position:relative}
+.karte .b img{width:100%;height:100%;object-fit:cover}
+.fl .karte .kerbe{background:#f3f2e6;color:var(--braun)}
+.karte h3{font-size:1.5rem;color:var(--braun);margin:18px 14px 6px}
+.karte p{margin:0 14px;font-size:16.5px}
+
+/* ---------- Tabelle ---------- */
+.rollt{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:16.5px}
+th,td{text-align:left;vertical-align:top;padding:12px 16px 12px 0;border-bottom:1px solid rgba(72,31,0,.2)}
+th{font:500 12px/1.3 var(--mono);letter-spacing:.1em;text-transform:uppercase;opacity:.75}
+.fl--tanne th,.fl--tanne td,.fl--nacht th,.fl--nacht td{border-color:rgba(255,255,255,.2)}
+td b{font-family:var(--titel);font-size:1.06em}
+
+/* ---------- Farbwelten: Muster + Probefläche ---------- */
+.welt{border-radius:30px;overflow:hidden;box-shadow:0 30px 60px -34px rgba(40,20,0,.7);display:flex;flex-direction:column}
+.welt__d{padding:clamp(24px,3vw,44px);color:#fff}
+.welt__h{padding:clamp(24px,3vw,44px)}
+.welt h3{font-size:clamp(1.6rem,2.6vw,2.3rem)}
+.muster{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 0;padding:0;list-style:none}
+.muster li{flex:1 1 150px;font-size:14px;line-height:1.35}
+.muster li i{display:block;height:54px;border-radius:12px;margin-bottom:8px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.12)}
+.muster code{font:500 12px var(--mono)}
+
+/* ---------- Schriftproben neben der Wortmarke ---------- */
+.schrift{display:grid;grid-template-columns:repeat(2,1fr);gap:0 clamp(26px,4vw,60px)}
+.schrift>div{border-bottom:1px solid rgba(255,255,255,.2);padding:22px 0}
+.schrift b{display:block;font-weight:inherit;font-size:clamp(1.9rem,3.3vw,3rem);line-height:1.08;color:#fff}
+.schrift em{display:block;font-style:normal;font-size:1.05rem;letter-spacing:.14em;margin-top:10px;color:var(--arve)}
+.schrift small{display:block;font:400 15px/1.45 var(--lese);opacity:.85;margin-top:10px}
+.wmz{display:grid;grid-template-columns:1fr 2.4fr;gap:14px;align-items:end}
+.wmz figure{margin:0}
+.wmz figcaption{font:500 11.5px/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase;opacity:.75;margin-top:9px}
+.wm{display:grid;place-items:center;height:118px;background:#01391a;border-radius:18px;padding:0 18px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.14)}
+.wm img{max-height:64px;width:auto;max-width:100%}
+.wm--d{background:#004a1f;padding:0;overflow:hidden}
+.wm--d img{max-height:none;height:100%;width:100%;object-fit:contain}
+.zeichen{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:26px}
+.zeichen span{display:grid;place-items:center;height:170px;border-radius:18px}
+.zeichen .tannen{height:104px;width:auto}
+
+/* ---------- Bildauswahl ---------- */
+.thema{margin-top:clamp(30px,3.4vw,48px)}
+.thema h3{margin-bottom:16px}
+.bogen{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}
+.bogen figure{margin:0}
+.bogen .b{aspect-ratio:3/2;border-radius:16px;overflow:hidden;background:#cfcfbd}
+.bogen img{width:100%;height:100%;object-fit:cover}
+.bogen figcaption{font-size:13.5px;line-height:1.35;margin-top:7px}
+.bogen figcaption b{display:block;font:700 15.5px var(--titel);color:var(--braun)}
+.bogen figcaption span{opacity:.72;word-break:break-all}
+
+/* ---------- Entscheide ---------- */
+.frage{display:grid;grid-template-columns:70px 1fr;gap:6px 18px;padding:22px 0;border-bottom:1px solid rgba(255,255,255,.22)}
+.frage>b{font:700 2.4rem/1 var(--titel);color:var(--arve)}
+.frage h3{font-size:1.45rem;margin-bottom:6px}
+.frage p{margin:0;max-width:70ch;opacity:.93}
+
+.fuss{padding:36px 0 60px;font-size:15px;opacity:.8}
+
+@media (max-width:980px){
+  .zwei,.kopfzeile,.kopf__u,.schrift{grid-template-columns:1fr}
+  .fund,.drei{grid-template-columns:1fr 1fr}.vier{grid-template-columns:1fr 1fr}.fuenf{grid-template-columns:1fr 1fr}
+  .raum--blau,.raum--gruen,.raum--holz{grid-template-columns:1fr}
+  .insel nav{display:none}
+}
+@media (max-width:560px){.fund,.drei{grid-template-columns:1fr}.frage{grid-template-columns:48px 1fr}}
+@media (prefers-reduced-motion:reduce){.band div{animation:none}.js [data-r]{opacity:1;transform:none;transition:none}}
+</style>
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="tannen" viewBox="282.26 400.65 31.24 45.18"><path fill-rule="nonzero" fill="currentColor" d="M 283.816406 441.621094 L 282.855469 445.226562 L 298.234375 445.226562 L 297.273438 441.621094 Z M 285.019531 436.9375 L 284.054688 440.78125 L 297.035156 440.78125 L 296.074219 436.9375 Z M 298.355469 436.9375 L 297.394531 440.78125 L 312.894531 440.78125 L 311.8125 436.9375 Z M 286.21875 432.25 L 285.136719 436.09375 L 295.832031 436.09375 L 294.871094 432.25 Z M 299.558594 432.25 L 298.476562 436.09375 L 311.574219 436.09375 L 310.613281 432.25 Z M 287.421875 427.683594 L 286.460938 431.53125 L 288.503906 431.53125 L 289.34375 427.683594 Z M 290.183594 427.683594 L 289.105469 431.53125 L 298.835938 431.53125 L 299.796875 427.683594 Z M 300.757812 427.683594 L 299.675781 431.53125 L 310.371094 431.53125 L 309.410156 427.683594 Z M 288.621094 422.996094 L 287.660156 426.84375 L 289.703125 426.84375 L 290.664062 422.996094 Z M 291.386719 422.996094 L 290.425781 426.84375 L 300.039062 426.84375 L 301 422.996094 Z M 301.960938 422.996094 L 300.878906 426.84375 L 309.167969 426.84375 L 308.207031 422.996094 Z M 289.824219 418.3125 L 288.863281 422.15625 L 290.90625 422.15625 L 291.625 419.394531 L 291.265625 418.3125 Z M 292.589844 418.3125 L 291.625 422.15625 L 301.238281 422.15625 L 301.71875 419.992188 L 301.238281 418.3125 Z M 303.164062 418.3125 L 302.082031 422.15625 L 307.96875 422.15625 L 307.007812 418.3125 Z M 289.945312 417.46875 L 291.027344 417.46875 L 290.546875 415.425781 Z M 293.789062 413.625 L 292.828125 417.46875 L 301.121094 417.46875 L 300.160156 413.625 Z M 304.363281 413.625 L 303.28125 417.46875 L 306.765625 417.46875 L 305.804688 413.625 Z M 304.484375 412.785156 L 305.566406 412.785156 L 304.964844 410.742188 C 305.085938 410.742188 304.484375 412.785156 304.484375 412.785156 M 294.992188 408.9375 L 294.03125 412.785156 L 299.917969 412.785156 L 298.957031 408.9375 Z M 297.035156 401.25 L 295.230469 408.097656 L 298.714844 408.097656 Z M 297.035156 401.25 "/></symbol></defs></svg>
+
+<header class="insel">
+  <a class="marke-l" href="#oben" aria-label="Nach oben"><svg class="tannen" viewBox="0 0 31.24 45.18" aria-hidden="true"><use href="#tannen"/></svg><b>Waldhotel Doldenhorn</b></a>
+  <nav aria-label="Abschnitte"><a href="#ideen">Zehn Ideen</a><a href="#farben">Farben</a><a href="#schrift">Schrift</a><a href="#seiten">Seiten</a><a href="#bilder">Bilder</a><a href="#entscheide">Deine Wahl</a></nav>
+  <a class="kn kn--hell" href="#entscheide">Sechs Fragen<i><svg viewBox="0 0 16 16"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></i></a>
+</header>
+
+<main id="oben">
+
+<!-- ============ Kopf ============ -->
+<section class="fl fl--nacht kopf">
+  <div class="w">
+    <p class="kap" data-r>Waldhotel Doldenhorn<i></i>Kandersteg</p>
+    <h1 class="d1" data-r style="--i:1"><span>Erst das Konzept,</span><span class="ton">dann wird gebaut.</span></h1>
+    <div class="kopf__u">
+      <p class="lauf" data-r style="--i:2">Arbeitsblatt für dich, Stand 8. Oktober 2026. Ich habe das ganze Material des Hauses gelesen und angesehen: die 17 Seiten der Website, das Hausmagazin Nr. 69, die Karten und Flyer, sechs Texte aus Presse und Führern, die zwölf Filme und knapp 500 Fotos des Hauses aus sechs Quellen. Gebaut ist noch nichts. Unten stehen zehn Ideen für genau dieses Haus und sechs Fragen an dich.</p>
+      <div data-r style="--i:3">
+        <p class="klein">Designstudie von Tasty Studios, nur auf deinem Rechner. Nichts ist online.</p>
+        <div class="kn-reihe"><a class="kn kn--hell" href="http://localhost:8912/_quelle/doldenhorn-ruedihus/material.html" target="_blank" rel="noopener">Ganzes Material<i><svg viewBox="0 0 16 16"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></i></a><a class="kn kn--hell" href="_recherche/Fakten-Blatt.md" target="_blank" rel="noopener">Fakten-Blatt<i><svg viewBox="0 0 16 16"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></i></a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ Funde ============ -->
+<section class="fl fl--papier">
+  <div class="w">
+    <div class="kopfzeile">
+      <h2 class="d2" data-r>Was im Material steckt,<br><span class="ton">sechs Funde.</span></h2>
+      <p class="lauf" data-r style="--i:1">Aus ihnen kommen die Ideen. Jede Angabe steht mit ihrer Fundstelle im Fakten-Blatt.</p>
+    </div>
+    <div class="fund">
+      <div data-r><span class="rahmen v-32"><span><img src="assets/konzept/anflug-2.webp" alt="Das Haus am Waldrand, davor die Wiese" loading="lazy"></span></span>
+        <h3 class="d3">Das Haus steht am Waldrand.</h3><p>Vorn die Wiese mit dem Bach, hinten Tannen und Felswand. Der Drohnenfilm des Hauses fliegt genau diesen Weg: über die Wiese auf das Haus zu.</p></div>
+      <div data-r style="--i:1"><span class="rahmen v-32"><span><img src="assets/konzept/reception.webp" alt="Empfang mit Holzstapel und grünen Tannen" loading="lazy"></span></span>
+        <h3 class="d3">Die Farbe des Hauses ist Grün.</h3><p>Rückseite des Magazins, Gutschein, Bistrokarte, die Tannen am Empfang, der Menüpunkt der Website: überall Tannengrün. Das dunkle Blau ist die Farbe der heutigen Website, in den Drucksachen des Hauses kommt es nicht vor.</p></div>
+      <div data-r style="--i:2"><span class="rahmen v-32"><span><img src="assets/konzept/familie-b.webp" alt="Familie Maeder" loading="lazy"></span></span>
+        <h3 class="d3">2026 sind es fünfzig Jahre.</h3><p>1976 haben René und Anne Maeder die Pension gekauft. Im Magazin stehen beide mit «50 Jahre» in der Liste der Mitarbeitenden. Die Website sagt dazu nichts.</p></div>
+      <div data-r><span class="rahmen v-32"><span><img src="assets/konzept/bad.webp" alt="Hallenbad" loading="lazy"></span></span>
+        <h3 class="d3">Das Spa haben Gäste bezahlt.</h3><p>2007 wollte die Bank nicht. Stammgäste liehen in sechs Monaten über zwei Millionen Franken, erzählt René Maeder bei Les Grandes Tables de Suisse. «Zu Gast bei Freunden» stimmt hier wörtlich.</p></div>
+      <div data-r style="--i:1"><span class="rahmen v-32"><span><img src="assets/konzept/wiese.webp" alt="Blumenwiese mit Heuschober im Tal" loading="lazy"></span></span>
+        <h3 class="d3">Das Haus hat eine Stimme.</h3><p>Patric Maeder im Magazin: «Kommen Sie und seien Sie irgendwo, das weiss, welche Jahreszeit es ist.» Auf der Website kommt diese Stimme nicht vor.</p></div>
+      <div data-r style="--i:2"><span class="rahmen v-32"><span><img src="assets/konzept/pass.webp" alt="Zwei Köche am Pass" loading="lazy"></span></span>
+        <h3 class="d3">15 Punkte seit über zwanzig Jahren.</h3><p>GaultMillau, laut Magazin «mehr als zwei Jahrzehnte». Dazu Käse- und Dessertwagen am Tisch und ein Chef de Service, der seit 37½ Jahren im Haus ist.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ Zehn Ideen ============ -->
+<section class="fl fl--tanne" id="ideen">
+  <div class="w">
+    <p class="kap" data-r>01<i></i>Der erste Moment</p>
+    <div class="kopfzeile">
+      <h2 class="d2" data-r>Über die Wiese<br><span class="ton">zum Haus.</span></h2>
+      <p class="lauf" data-r style="--i:1">Kein Türflügel wie beim Carlton. Hier kommt man an, wie man in Kandersteg wirklich ankommt: vom Tal her, auf das Haus am Waldrand zu. Zwei Fassungen zum Ansehen. Beide laufen einmal beim Öffnen der Seite und nie beim Scrollen. Wer wiederkommt, sieht gleich das Haus.</p>
+    </div>
+    <div class="zwei zwei--o">
+      <div data-r>
+        <div class="probe anflug" data-probe>
+          <img class="b" src="assets/konzept/anflug-1.webp" alt="">
+          <img class="b" src="assets/konzept/anflug-2.webp" alt="">
+          <img class="b" src="assets/konzept/anflug-3.webp" alt="Waldhotel Doldenhorn aus der Luft">
+          <div class="probe__t"><span style="--i:0"><b>Zu Gast –</b></span><span style="--i:1"><b>bei Freunden</b></span></div>
+        </div>
+        <h3 class="d3" style="color:#fff;margin-top:20px">A · Näherkommen</h3>
+        <p class="klein">Drei echte Luftbilder des Hauses, vom Waldrand bis vor die Tür. In gut zwei Sekunden ist man da, dann fährt der Satz des Hauses hoch.</p>
+        <button class="nochmal" type="button" data-nochmal>Noch einmal abspielen</button>
+      </div>
+      <div data-r style="--i:1">
+        <div class="probe streifen" data-probe>
+          <img class="b" src="assets/konzept/anflug-3.webp" alt="Waldhotel Doldenhorn aus der Luft">
+          <i style="--n:0"></i><i style="--n:1"></i><i style="--n:2"></i><i style="--n:3"></i><i style="--n:4"></i><i style="--n:5"></i><i style="--n:6"></i><i style="--n:7"></i>
+          <span class="marke"><svg class="tannen" viewBox="0 0 31.24 45.18" aria-hidden="true"><use href="#tannen"/></svg></span>
+          <div class="probe__t"><span style="--i:0"><b>Zu Gast –</b></span><span style="--i:1"><b>bei Freunden</b></span></div>
+        </div>
+        <h3 class="d3" style="color:#fff;margin-top:20px">B · Die Streifen der Tannen</h3>
+        <p class="klein">Die Tannen im Zeichen des Hauses sind aus Streifen gebaut. Eine grüne Fläche aus solchen Streifen zieht zur Seite weg und gibt das Haus frei.</p>
+        <button class="nochmal" type="button" data-nochmal>Noch einmal abspielen</button>
+      </div>
+    </div>
+    <p class="lauf" style="margin-top:30px" data-r>Ich würde A nehmen. Es zeigt, wo das Haus liegt, und B ist den Türflügeln des Carlton noch recht nah. Direkt unter dem Auftakt sitzt die Buchungsleiste: Anreise, Abreise, Gäste, «Verfügbarkeit prüfen».</p>
+  </div>
+</section>
+
+<section class="fl fl--papier">
+  <div class="w">
+    <p class="kap" data-r>02<i></i>Der Faden</p>
+    <div class="kopfzeile">
+      <h2 class="d2" data-r>Ein Tag im Haus,<br><span class="ton">von der Ankunft bis zum Morgen.</span></h2>
+      <p class="lauf" data-r style="--i:1">Die Startseite erzählt einen Aufenthalt in fünf Stationen. Jede Station ist ein eigener Abschnitt mit Anfang und Ende und führt auf ihre Unterseite. Die Flächen gehen mit dem Tag: hell bei der Ankunft, Holz im Zimmer, dunkles Grün am Abend, hell am Morgen. So hat der Wechsel von Dunkel und Hell einen Grund.</p>
+    </div>
+    <div class="fuenf tag" data-r>
+      <div><span class="rahmen"><span><img src="assets/konzept/lobby.webp" alt="Halle mit Galerie, Flügel und Leuchter" loading="lazy"><b class="kerbe">Ankommen</b></span></span><p>Halle, Kaminfeuer, Tee und Kuchen.</p></div>
+      <div><span class="rahmen"><span><img src="assets/konzept/z-suite.webp" alt="Suite mit Kachelofen" loading="lazy"><b class="kerbe">Zimmer</b></span></span><p>Vier Kategorien, Wald oder Tal.</p></div>
+      <div><span class="rahmen"><span><img src="assets/konzept/bad-bogen.webp" alt="Liegen am Bad vor Bogenfenstern" loading="lazy"><b class="kerbe">Spa</b></span></span><p>Bergwasser aus der eigenen Quelle.</p></div>
+      <div><span class="rahmen"><span><img src="assets/konzept/salonbleu.webp" alt="Blauer Saal mit Leuchter" loading="lazy"><b class="kerbe">Zu Tisch</b></span></span><p>Drei Räume, eine Küche.</p></div>
+      <div><span class="rahmen"><span><img src="assets/konzept/tal.webp" alt="Tal mit Wasserfall" loading="lazy"><b class="kerbe">Am Morgen</b></span></span><p>Frühstück, dann hinaus ins Tal.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="fl fl--hell">
+  <div class="w">
+    <p class="kap" data-r>03<i></i>Ankommen</p>
+    <div class="zwei">
+      <div data-r>
+        <h2 class="d2">Zuerst das Holz,<br><span class="ton">dann das Feuer.</span></h2>
+        <p class="lauf" style="margin-top:22px">Der Empfang ist aus Arvenholz gebaut. Patric Maeder sagt dazu in «Gourmet» 12/22: «… wir sind ja ein Waldhotel und das soll der Gast sofort merken.» Was Gäste auf den Portalen als Erstes loben, steht deshalb ganz vorn: die Wärme im Haus, das viele Holz, Tee und Kuchen am Kaminfeuer.</p>
+        <p class="lauf">Die Halle mit Galerie und Flügel schiebt sich gross herein. Der kurze Film des Hauses mit dem Kaminfeuer läuft in einem Bilderrahmen im Text, nicht hinter der Seite. Stockt er auf einem schwachen Gerät, wird er ein Standbild.</p>
+        <p class="lauf klein">Hier steht auch, was man sonst suchen muss: Bewertungen mit Portal und Datum, die Plaketten, die das Haus selbst zeigt, und der Weg vom Bahnhof (Shuttle, 15 Minuten zu Fuss).</p>
+      </div>
+      <div data-r style="--i:1">
+        <span class="rahmen v-32"><span><img src="assets/konzept/kamin.webp" alt="Kamin in der Halle" loading="lazy"><b class="kerbe">Am Kamin</b></span></span>
+        <div class="zwei" style="gap:16px;margin-top:16px"><span class="frei v-43"><img src="assets/konzept/arvengang.webp" alt="Gang aus hellem Arvenholz" loading="lazy"></span><span class="frei v-43"><img src="assets/konzept/lounge.webp" alt="Regal mit Flaschen an der Bar" loading="lazy"></span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="fl fl--papier">
+  <div class="w">
+    <p class="kap" data-r>04<i></i>Drei Fragen an den Gast</p>
+    <div class="kopfzeile">
+      <h2 class="d2" data-r>Fragen mit klaren Tasten,<br><span class="ton">nichts zum Schieben.</span></h2>
+      <p class="lauf" data-r style="--i:1">Die Gäste dieses Hauses sind oft älter. Deshalb grosse Tasten, grosse Schrift, sofort eine Antwort. Jede Frage gehört zu einer Station des Tages. Probier die erste aus.</p>
+    </div>
+    <div class="zwei zwei--o">
+      <div data-r>
+        <h3 class="d3"><span class="mein">Zu wie vielen reisen Sie?</span></h3>
+        <div class="wahl" data-personen><button type="button" aria-pressed="false">1</button><button type="button" aria-pressed="true">2</button><button type="button" aria-pressed="false">3</button><button type="button" aria-pressed="false">4</button></div>
+        <p class="klein" data-stand>Es passen 4 von 4 Zimmern.</p>
+        <div class="linie"></div>
+        <h3 class="d3"><span class="mein">Wo möchten Sie heute Abend essen?</span></h3>
+        <p class="klein" style="margin-top:8px">Au Gourmet · Restaurant Doldenhorn · Bistro · gegenüber im Ruedihus. Halbpension heisst hier: jeden Abend fünf Menüs zur Wahl, drei im Doldenhorn, zwei im Ruedihus.</p>
+        <div class="linie"></div>
+        <h3 class="d3"><span class="mein">Wie warm darf es sein?</span></h3>
+        <p class="klein" style="margin-top:8px">Führt durch die Saunen, von 90 Grad bis zum Dampfbad. Steht unten bei Idee 07.</p>
+      </div>
+      <div class="zwei" style="gap:18px;align-items:start" data-r style="--i:1" data-zimmer>
+        <div data-von="1" data-bis="2"><span class="frei v-43"><img src="assets/konzept/z-economy.webp" alt="Economy-Zimmer" loading="lazy"></span><p class="unter">Economy<small>1–2 Personen · ca. 20 m² · ab CHF 180.00</small></p></div>
+        <div data-von="1" data-bis="3"><span class="frei v-43"><img src="assets/konzept/z-ambiance.webp" alt="Ambiance-Zimmer" loading="lazy"></span><p class="unter">Ambiance<small>1–3 Personen · ca. 30 m² · ab CHF 210.00</small></p></div>
+        <div data-von="2" data-bis="3"><span class="frei v-43"><img src="assets/konzept/z-junior.webp" alt="Junior Suite" loading="lazy"></span><p class="unter">Junior Suite<small>2–3 Personen · ca. 50 m² · ab CHF 460.00</small></p></div>
+        <div data-von="2" data-bis="4"><span class="frei v-43"><img src="assets/konzept/z-suite.webp" alt="Suite" loading="lazy"></span><p class="unter">Suite<small>2–4 Personen · ca. 70 m² · ab CHF 590.00</small></p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="fl fl--hell">
+  <div class="w">
+    <p class="kap" data-r>05<i></i>Zimmer</p>
+    <div class="zwei">
+      <div data-r><span class="rahmen v-32"><span><img src="assets/konzept/z-aussicht.webp" alt="Blick vom Zimmer auf Tal und Wasserfall" loading="lazy"><b class="kerbe">Blick ins Tal</b></span></span></div>
+      <div data-r style="--i:1">
+        <h2 class="d2">Vier Zimmer,<br><span class="ton">jedes lässt sich öffnen.</span></h2>
+        <p class="lauf" style="margin-top:22px">Die vier Kategorien stehen als vier eigene Flächen untereinander, im Wechsel hell und Holz, dazwischen eine feine Linie mit den drei Tannen. Jede lässt sich öffnen und zeigt dann alle ihre Fotos gross, mit Pfeilen und einer Reihe kleiner Bilder. Der Preis des Hauses («Ab CHF …») steht gross dabei, darunter «Dieses Zimmer buchen».</p>
+        <p class="lauf klein">Das Haus sagt selbst: «Ruhige zur Waldseite gelegene Zimmer oder mit freiem Blick auf Tal und Berge.» Wald oder Tal steht deshalb bei jedem Zimmer dabei. Fotos ohne Namen der Kategorie ordne ich keinem Zimmer zu, sie laufen als «weitere Einblicke».</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="fl fl--papier">
+  <div class="w">
+    <p class="kap" data-r>06<i></i>Zu Tisch</p>
+    <div class="kopfzeile">
+      <h2 class="d2" data-r>Die Küche in drei Räumen,<br><span class="ton">jeder in seiner Farbe.</span></h2>
+      <p class="lauf" data-r style="--i:1">Der «Salon bleu» ist blau, der «Grüne Saal» ist grün, das Bistro ist Holz und Feuer. Die Räume bringen ihre Farbe mit, und jeder ist anders ausgelegt. Hier und nur hier darf das Blau der heutigen Website wohnen. Bögen gibt es ebenfalls nur in diesem Kapitel.</p>
+    </div>
+    <div class="raum raum--blau" data-r>
+      <img src="assets/konzept/salonbleu.webp" alt="Blauer Saal mit Leuchter und gedeckten Tischen" loading="lazy">
+      <div><h3>Au Gourmet</h3><p>«Das Restaurant Au Gourmet und der ‹Salon bleu› besticht durch kühle Eleganz und mit edlen Materialien.» Käse und Dessert kommen vom Wagen an den Tisch. Le Grand Menu: sieben Gänge, CHF 140.00.</p><p class="quelle">Satz und Preis: Website und Sommerkarte 2026</p></div>
+    </div>
+    <div class="raum raum--gruen" data-r>
+      <div><h3>Restaurant Doldenhorn</h3><p>«Im ‹Grünen Saal› geniessen Gäste erlesene Weine und kreative Menüs von René Maeders Team.» Dazu Burestube, Laube und das Frühstück.</p><p class="quelle">Satz: Website</p></div>
+      <img src="assets/konzept/gruenersaal.webp" alt="Saal mit grünen Wänden und runden Tischen" loading="lazy">
+      <img src="assets/konzept/tisch.webp" alt="Gedeckter Tisch vor einem Gemälde des Oeschinensees" loading="lazy">
+    </div>
+    <div class="raum raum--holz" data-r>
+      <div><h3>Bistro</h3><p>«Verweilen Sie in unserer Lobby und geniessen sie das Kaminfeuer bei einem Glas Prosecco.» Für das Mittagessen, einen Snack oder ein Glas. Dazu gehört die Snooker Lounge.</p><p class="quelle">Satz: Website</p></div>
+      <img src="assets/konzept/feuer.webp" alt="Zwei Gläser vor dem Kaminfeuer, Standbild aus dem Film des Hauses" loading="lazy">
+    </div>
+    <div class="zwei" style="margin-top:clamp(30px,3.6vw,52px)">
+      <p class="lauf" data-r>Darunter die Karte als Blatt Papier auf dunklem Grund, Wort für Wort aus der Karte des Hauses: Kandertaler Bouillabaisse mit Forellen vom Blausee, Stör aus dem Tropenhaus Frutigen und Egli aus Raron, Renés Trüffelnüdeli, Risotto «M». Dazu der Satz der Karte gegen Verschwendung: kleine Portionen, Nachschlag gern.</p>
+      <p class="lauf klein" data-r style="--i:1">Zwei Dinge fehlen im Material: Fotos der Gerichte mit Namen und ein Foto des Käse- und Dessertwagens. Ohne sie gibt es keine Bögen mit Tellern, nur das Blatt. Die Zuordnung der Fotos zu «Salon bleu» und «Grünem Saal» ist nach Augenschein, die Bilder tragen keine Namen.</p>
+    </div>
+  </div>
+</section>
+
+<section class="fl fl--nacht">
+  <div class="w">
+    <p class="kap" data-r>07<i></i>Spa</p>
+    <div class="zwei zwei--o">
+      <div data-r>
+        <h2 class="d2" style="color:#fff"><span class="mein" style="background:rgba(184,152,80,.3)">Wie warm darf es sein?</span></h2>
+        <p class="lauf" style="margin-top:20px">Der Abschnitt mit den grossen Zahlen zeigt hier keine Kennzahlen, sondern die Temperaturen der Saunen. Die Zahlen zählen hoch, wenn sie ins Bild kommen, und sind zugleich die Tasten. Alle Werte stehen so auf der Seite «Saunas» des Hauses.</p>
+        <div class="leiter" data-leiter><button type="button" aria-pressed="true">90°</button><button type="button" aria-pressed="false">75°</button><button type="button" aria-pressed="false">65°</button><button type="button" aria-pressed="false">50°</button><button type="button" aria-pressed="false">45°</button></div>
+        <div class="leiter__a"><h3 data-ln>Finnische Sauna</h3><p data-lt style="margin-top:8px;max-width:48ch">Etwa 90 °C, Luftfeuchtigkeit bis 15 %. Eine Sitzung dauert 8 bis 12 Minuten.</p></div>
+        <p class="klein" style="margin-top:22px">Ohne Zahl daneben: Salzarium (20 bis 30 Minuten) und Eisgrotte. Darunter das Massage-Menü 2026 als Blatt mit allen Preisen, und die Spa-Etikette.</p>
+        <p class="klein">Zur Einordnung: Das Carlton zeigt auf seiner Wellness-Seite ebenfalls drei Temperaturen als grosse Zahlen. Hier sind es fünf, sie sind zugleich die Auswahl und stehen unter einer Frage. Ist dir das zu nah am Carlton, werden die Zahlen zu «fünfzig Jahre, 15 Punkte, 2007» im Kapitel über die Familie und die Saunen bekommen ein Band.</p>
+      </div>
+      <div data-r style="--i:1">
+        <span class="rahmen v-32"><span><img src="assets/konzept/bad-bogen.webp" alt="Bad mit Bogenfenstern zum Wald" loading="lazy"><b class="kerbe">Hallenbad, täglich 8 bis 22 Uhr</b></span></span>
+        <div class="drei" style="margin-top:16px"><span class="frei v-11"><img src="assets/konzept/arvensauna.webp" alt="Tür der Bio Arven Sauna" loading="lazy"></span><span class="frei v-11"><img src="assets/konzept/salzarium.webp" alt="Salzarium" loading="lazy"></span><span class="frei v-11"><img src="assets/konzept/eisgrotte.webp" alt="Eisgrotte" loading="lazy"></span></div>
+        <p class="klein" style="margin-top:14px">Vor dem Abschnitt steht ein Fenster: das Bad mit den Bogenfenstern, darüber der Satz des Hauses «Bergwasser aus der eigenen Quelle».</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="fl fl--hell">
+  <div class="w">
+    <p class="kap" data-r>08<i></i>Zu Gast bei Freunden</p>
+    <div class="zwei">
+      <div data-r>
+        <h2 class="d2">Die Freunde<br><span class="ton">haben Namen.</span></h2>
+        <p class="lauf" style="margin-top:22px">Das Magazin druckt jede Mitarbeiterin und jeden Mitarbeiter mit Aufgabe und Dienstjahren. Das ist der schönste Beleg für den Satz des Hauses. Auf der Seite laufen die Namen als Band, darüber die Familie, daneben fünfzig Jahre in sieben Daten als Blatt: 1906 Arbeiterunterkunft für den Lötschbergtunnel, 1976 Kauf der Pension, 1990 Ruedihus, 2007 Spa, 2016 Relais &amp; Châteaux, 2022 Saal und Empfang, 2026 das Jubiläum.</p>
+        <p class="lauf klein">Was nur in der Presse steht (Tunnelbau, Darlehen der Gäste), bekommt eine Quellenzeile. Der Begrüssungstext der Website nennt noch eine Mitarbeiterin, die das Magazin gerade verabschiedet hat. Im Magazin ist ein weiteres Bild der Familie, dort aber nur klein.</p>
+      </div>
+      <div data-r style="--i:1"><span class="rahmen v-32"><span><img src="assets/konzept/familie-b.webp" alt="Familie Maeder vor einer Holzwand" loading="lazy"><b class="kerbe">Familie Maeder</b></span></span></div>
+    </div>
+    <div class="band" aria-label="Mitarbeitende laut Hausmagazin Nr. 69"><div data-band></div></div>
+    <p class="quelle">Namen, Aufgaben und Jahre wörtlich aus «Doldenhorn- &amp; Ruedihus-Post» Nr. 69, 2026, Seite 4. Auszug.</p>
+  </div>
+</section>
+
+<section class="fl fl--tanne">
+  <div class="w">
+    <p class="kap" data-r>09<i></i>Angebote</p>
+    <div class="kopfzeile">
+      <h2 class="d2" data-r>Ein Band zum Blättern,<br><span class="ton">das Datum im Namensschild.</span></h2>
+      <p class="lauf" data-r style="--i:1">Das Haus lebt von seinen Anlässen, die Website zeigt gerade keinen einzigen. Im Magazin stehen genug. Die Karten sind gross, eine je Klick. «Reisen ohne Stress» steht vorn: Das Haus holt ältere Gäste an der Haustür ab.</p>
+    </div>
+    <div class="blaetter" data-r>
+      <article class="karte"><div class="b"><img src="assets/konzept/haus-wiese.webp" alt="" loading="lazy"><b class="kerbe">bis 6. November</b></div><h3>Reisen ohne Stress</h3><p>«Vor Ihrer Haustür abholen lassen, im Hotel aussteigen.» Sechs Nächte, ab CHF 1100.00, mit Abholservice ab CHF 1250.00.</p></article>
+      <article class="karte"><div class="b"><img src="assets/konzept/pass.webp" alt="" loading="lazy"><b class="kerbe">15. Oktober</b></div><h3>Küchenfest</h3><p>«Fernöstliche Gerichte». Jeden dritten Donnerstag bedienen sich die Gäste selbst in der Küche. CHF 80.00.</p></article>
+      <article class="karte"><div class="b"><img src="assets/konzept/gedeck.webp" alt="" loading="lazy"><b class="kerbe">1 bis 3 Nächte</b></div><h3>Gourmet-Aufenthalt</h3><p>Menü Gastronomique in sieben Gängen, Frühstücksbuffet, Tea Time. Im Ambiance-Zimmer CHF 325.00 je Person für eine Nacht.</p></article>
+      <article class="karte"><div class="b"><img src="assets/konzept/tisch.webp" alt="" loading="lazy"><b class="kerbe">11.30 bis 13.30 Uhr</b></div><h3>Mittagsmenü</h3><p>«Gourmet muss nicht teuer sein»: vier Gänge für CHF 50.00, mit zwei Glas Wein, Wasser und Kaffee CHF 75.00.</p></article>
+      <article class="karte"><div class="b"><img src="assets/konzept/weinkeller.webp" alt="" loading="lazy"><b class="kerbe">19. November</b></div><h3>Küchenfest</h3><p>«Vorweihnachtliche Köstlichkeiten». Vorspeisen, Hauptgänge, Käse und Dessert à discrétion. CHF 80.00.</p></article>
+    </div>
+    <p class="quelle">Alle Angaben: Hausmagazin Nr. 69, 2026. Vor einem Bau lese ich jede Zahl noch einmal am Original.</p>
+  </div>
+</section>
+
+<section class="fl fl--papier">
+  <div class="w">
+    <p class="kap" data-r>10<i></i>Fenster und Bewegung</p>
+    <div class="kopfzeile">
+      <h2 class="d2" data-r>Was sich wo bewegt,<br><span class="ton">immer nur eines je Blick.</span></h2>
+      <p class="lauf" data-r style="--i:1">Jeder Abschnitt dauert höchstens drei bis vier Scroll-Bewegungen. Bewegt wird nur durch Verschieben und Ein- und Ausblenden. Nach jedem Abschnitt messe ich auf vier- und sechsfach gebremstem Gerät, in Safari und Chrome. Stockt etwas, fällt der Effekt und nicht die Flüssigkeit.</p>
+    </div>
+    <div class="zwei zwei--o">
+      <div class="rollt" data-r><table>
+        <thead><tr><th>Abschnitt</th><th>Was sich bewegt</th></tr></thead>
+        <tbody>
+          <tr><td><b>Auftakt</b></td><td>Näherkommen, einmal. Danach fährt der Satz zeilenweise hoch.</td></tr>
+          <tr><td><b>Ankommen</b></td><td>Die Halle schiebt sich frei herein. Eine Linie zieht sich.</td></tr>
+          <tr><td><b>Fenster</b></td><td>Blumenwiese steht still, die Seite zieht darüber. Satz von Patric Maeder.</td></tr>
+          <tr><td><b>Zimmer</b></td><td>Vier Bilder schweben nacheinander herauf und werden dabei grösser.</td></tr>
+          <tr><td><b>Fenster</b></td><td>Das Bad mit den Bogenfenstern. «Bergwasser aus der eigenen Quelle».</td></tr>
+          <tr><td><b>Spa</b></td><td>Die Temperaturen zählen hoch.</td></tr>
+          <tr><td><b>Zu Tisch</b></td><td>Je Raum gleitet ein Bild herein. Die Karte liegt als Blatt da.</td></tr>
+          <tr><td><b>Fenster</b></td><td>Das Haus am Abend, alle Lichter an.</td></tr>
+          <tr><td><b>Freunde</b></td><td>Die Namen laufen als Band, nur solange sie im Bild sind.</td></tr>
+          <tr><td><b>Angebote</b></td><td>Band zum Blättern, von Hand.</td></tr>
+          <tr><td><b>Am Morgen</b></td><td>Eine Linie zieht sich zum Bahnhof. Anreise und Kontakt.</td></tr>
+        </tbody></table></div>
+      <div data-r style="--i:1">
+        <span class="rahmen v-32"><span><img src="assets/konzept/haus-nacht.webp" alt="Das Haus in der Dämmerung, alle Fenster erleuchtet" loading="lazy"><b class="kerbe">Drittes Fenster</b></span></span>
+        <p class="klein" style="margin-top:16px">Die drei Fenster sind echte Fotos in voller Breite, nachgeschärft, das Dunkel für die Schrift ins Bild gerechnet. Das Abendbild stammt aus der Datenbank von Schweiz Tourismus (2500 px). Winterbilder nehme ich für keinen grossen Auftritt.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ Farbwelten ============ -->
+<section class="fl fl--hell" id="farben">
+  <div class="w">
+    <div class="kopfzeile">
+      <h2 class="d2" data-r>Zwei Farbwelten,<br><span class="ton">beide aus dem Haus gelesen.</span></h2>
+      <p class="lauf" data-r style="--i:1">Jeder Ton ist gemessen: aus der Druckdatei des Magazins, aus dem Stil der heutigen Website oder aus einem Foto des Hauses. Dunkle Töne für grosse Flächen habe ich aus dem gemessenen Ton abgedunkelt, das steht dabei. Dieses Board ist in Welt A gesetzt.</p>
+    </div>
+    <div class="zwei zwei--o">
+      <div class="welt" data-r>
+        <div class="welt__d" style="background:#004a1f repeating-linear-gradient(90deg,rgba(255,255,255,.04) 0 1px,transparent 1px 5px)"><p class="kap" style="color:#c8a878">A<i></i>Tanne</p><h3 style="color:#fff">Zu Gast –<br><span style="color:#c8a878">bei Freunden</span></h3><div class="kn-reihe"><span class="kn kn--hell">Zimmer buchen<i><svg viewBox="0 0 16 16"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></i></span></div></div>
+        <div class="welt__h" style="background:repeating-linear-gradient(90deg,#e3e3d1 0 2px,#d9dac8 2px 4px)"><h3 style="color:#481f00">Geborgenheit und<br><span style="color:#0a722f">Freude teilen</span></h3><p style="margin-top:12px;color:#2c1605">Dunkle Flächen in Tannengrün, helle im Streifenpapier des Magazins, Schrift in Dunkelbraun statt Schwarz.</p>
+          <ul class="muster">
+            <li><i style="background:#004a1f"></i><code>#004a1f</code> Tannengrün. Rückseite Magazin Nr. 69, Gutschein, Bistrokarte</li>
+            <li><i style="background:#04220f"></i><code>#04220f</code> Nacht. Abgedunkelt aus dem Tannengrün</li>
+            <li><i style="background:repeating-linear-gradient(90deg,#e3e3d1 0 2px,#d9dac8 2px 4px)"></i><code>#e3e3d1</code> Streifenpapier. Innenseiten Magazin, Flyer</li>
+            <li><i style="background:#481f00"></i><code>#481f00</code> Dunkelbraun. Überschriften und Wortmarke im Druck</li>
+            <li><i style="background:#0a722f"></i><code>#0a722f</code> Grün der Website. Aktiver Menüpunkt, Links</li>
+            <li><i style="background:#c8a878"></i><code>#c8a878</code> Arve. Foto vom Empfang</li>
+            <li><i style="background:#b89850"></i><code>#b89850</code> Gold. Lilie Relais &amp; Châteaux</li>
+          </ul></div>
+      </div>
+      <div class="welt" data-r style="--i:1">
+        <div class="welt__d" style="background:#2a1203"><p class="kap" style="color:#c8a878">B<i></i>Arve</p><h3 style="color:#fff">Zu Gast –<br><span style="color:#e0b877">bei Freunden</span></h3><div class="kn-reihe"><span class="kn">Zimmer buchen<i><svg viewBox="0 0 16 16"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></i></span></div></div>
+        <div class="welt__h" style="background:#f1e6d2"><h3 style="color:#481f00">Geborgenheit und<br><span style="color:#004a1f">Freude teilen</span></h3><p style="margin-top:12px;color:#2c1605">Dunkle Flächen in Holzbraun, helle in Arve, Grün nur an Knöpfen und Betonung, Bernstein als einzelner Punkt.</p>
+          <ul class="muster">
+            <li><i style="background:#481f00"></i><code>#481f00</code> Dunkelbraun. Überschriften und Wortmarke im Druck, Buchungsseite</li>
+            <li><i style="background:#2a1203"></i><code>#2a1203</code> Nussbraun. Abgedunkelt aus dem Dunkelbraun</li>
+            <li><i style="background:#c8a878"></i><code>#c8a878</code> Arve. Foto vom Empfang</li>
+            <li><i style="background:#f1e6d2"></i><code>#f1e6d2</code> Helles Holz. Aufgehellt aus der Arve</li>
+            <li><i style="background:#004a1f"></i><code>#004a1f</code> Tannengrün. Magazin, Gutschein</li>
+            <li><i style="background:#f0a000"></i><code>#f0a000</code> Bernstein. Salzarium, Kaminfeuer</li>
+          </ul></div>
+      </div>
+    </div>
+    <div class="zwei" style="margin-top:clamp(26px,3vw,44px)">
+      <p class="lauf" data-r>Ich würde A nehmen. Grün steht an den meisten Stellen des Hauses, es heisst Waldhotel, und es steht weit genug weg vom Navy des Carlton. B ist wärmer und näher an den Zimmern, wirkt aber schneller wie ein Chalet-Katalog.</p>
+      <p class="lauf klein" data-r style="--i:1"><span style="display:inline-block;width:16px;height:16px;border-radius:4px;background:#0d1621;vertical-align:-2px"></span> <code>#0d1621</code>, das dunkle Blau der heutigen Website, und <span style="display:inline-block;width:16px;height:16px;border-radius:4px;background:#505868;vertical-align:-2px"></span> das Blau des «Salon bleu» kommen in beiden Welten nur im Küchen-Kapitel vor. Als Grundfarbe läge die Seite sonst direkt neben dem Carlton.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ Schrift ============ -->
+<section class="fl fl--tanne" id="schrift">
+  <div class="w">
+    <div class="kopfzeile">
+      <h2 class="d2" data-r>Die Titelschrift<br><span class="ton">aus der Wortmarke.</span></h2>
+      <div data-r style="--i:1"><div class="wmz"><figure><span class="wm"><img src="assets/logo/wortmarke-website.png" alt="Wortmarke der Website"></span><figcaption>Website: kräftig, Versalien</figcaption></figure><figure><span class="wm wm--d"><img src="assets/logo/wortmarke-druck.png" alt="Wortmarke im Druck"></span><figcaption>Druck 2026: feiner, Kapitälchen</figcaption></figure></div><p class="klein" style="margin-top:14px">Das Haus hat zwei Fassungen seines Namens. Die der Website ist kräftig, ihre erste Datei heisst «Logo_Prov_Waldhaus». Magazin, Flyer und Gutschein von 2024 bis 2026 setzen den Namen feiner, in Bergamo Caps. Die Speisekarte 2026 steht in Garamond. Alle fünf Vorschläge sind frei, gut lesbar und ohne Haarlinien. Titel in normaler Schreibung, Betonung über Farbe.</p></div>
+    </div>
+    <div class="schrift" data-r>
+      <div style="font:700 1rem 'Source Serif 4',serif"><b>Geborgenheit und Freude teilen</b><em>WALDHOTEL DOLDENHORN</em><small>1 · Source Serif, fett. Kräftig und ruhig, kommt der Wortmarke der Website am nächsten. In ihr ist dieses Board gesetzt.</small></div>
+      <div style="font:700 1rem 'Frank Ruhl Libre',serif"><b>Geborgenheit und Freude teilen</b><em>WALDHOTEL DOLDENHORN</em><small>2 · Frank Ruhl Libre, fett. Etwas mehr Kontrast, wirkt festlicher.</small></div>
+      <div style="font:600 1rem 'EB Garamond',serif"><b>Geborgenheit und Freude teilen</b><em>WALDHOTEL DOLDENHORN</em><small>3 · EB Garamond, halbfett. Die Schrift der Speisekarte 2026. Am elegantesten, am leichtesten.</small></div>
+      <div style="font:700 1rem 'Cardo',serif"><b>Geborgenheit und Freude teilen</b><em>WALDHOTEL DOLDENHORN</em><small>4 · Cardo, fett. Verwandt mit Bergamo, der Schrift des Namens im Druck.</small></div>
+      <div style="font:700 1rem 'Alegreya',serif"><b>Geborgenheit und Freude teilen</b><em>WALDHOTEL DOLDENHORN</em><small>5 · Alegreya, fett. Lebendiger, etwas handwerklicher.</small></div>
+      <div style="font:700 1rem 'Playfair Display',serif;opacity:.6"><b>Geborgenheit und Freude teilen</b><em>WALDHOTEL DOLDENHORN</em><small>Zum Vergleich: Playfair Display, die Schrift der heutigen Website. Hat Haarlinien, fällt deshalb weg.</small></div>
+    </div>
+    <p class="lauf" style="margin-top:26px" data-r>Lesetext in Source Sans, 18 statt 17 Pixel, weil die Gäste oft älter sind. Sie ist ähnlich offen wie die TheSans, in der das Magazin gesetzt ist. Die drei Tannen habe ich als saubere Zeichnung aus der Druckdatei des Magazins herausgelöst, unverändert, sie stehen oben in der Leiste und hier unten. Als Muster Ton in Ton dienen die feinen Streifen des Magazin-Papiers, die auch in den Tannen stecken.</p>
+    <div class="zeichen" data-r><span style="background:repeating-linear-gradient(90deg,#e3e3d1 0 2px,#d9dac8 2px 4px);color:#004a1f"><svg class="tannen" viewBox="0 0 31.24 45.18" aria-hidden="true"><use href="#tannen"/></svg></span><span style="background:#04220f;color:#e2e3d7;box-shadow:inset 0 0 0 1px rgba(255,255,255,.14)"><svg class="tannen" viewBox="0 0 31.24 45.18" aria-hidden="true"><use href="#tannen"/></svg></span><span style="background:#f3f2e6;color:#481f00"><svg class="tannen" viewBox="0 0 31.24 45.18" aria-hidden="true"><use href="#tannen"/></svg></span></div>
+  </div>
+</section>
+
+<!-- ============ Seiten, Leiste, Fuss ============ -->
+<section class="fl fl--papier" id="seiten">
+  <div class="w">
+    <div class="kopfzeile">
+      <h2 class="d2" data-r>Aus siebzehn Seiten<br><span class="ton">werden sieben.</span></h2>
+      <p class="lauf" data-r style="--i:1">Heute verteilt das Haus Restaurant und Spa auf je vier Seiten, die sich gegenseitig wiederholen. Neu steht jede Information einmal. Alles, was es heute gibt, hat weiter seinen Platz.</p>
+    </div>
+    <div class="rollt" data-r><table>
+      <thead><tr><th>Neu</th><th>Was dort steht</th><th>Ersetzt heute</th></tr></thead>
+      <tbody>
+        <tr><td><b>Start</b></td><td>Der Tag im Haus in fünf Stationen, Buchungsleiste, Angebote, Familie</td><td>Start, Doldenhorn</td></tr>
+        <tr><td><b>Zimmer</b></td><td>Frage nach der Personenzahl, vier Kategorien zum Öffnen, Preise des Hauses</td><td>Zimmer</td></tr>
+        <tr><td><b>Küche</b></td><td>Drei Räume, Karte als Blatt, Wein, Halbpension, Mittagsmenü, Zeiten</td><td>Restaurant, Au Gourmet, Bistro, Restaurant Doldenhorn</td></tr>
+        <tr><td><b>Spa</b></td><td>Bad, Saunen nach Wärme, Massage-Menü mit Preisen, Etikette</td><td>Spa, Wellness, Saunas, Massage</td></tr>
+        <tr><td><b>Feste &amp; Seminare</b></td><td>Hochzeit mit beiden Paketen, Bankett, Seminar mit Pauschalen, zwei Stimmen von Gästen</td><td>Feste, Hochzeiten, Bankette, Seminare</td></tr>
+        <tr><td><b>Kalender</b></td><td>Küchenfeste, Musik, Curling, Reisen ohne Stress, Gourmet-Aufenthalt</td><td>Events, Veranstaltungen</td></tr>
+        <tr><td><b>Haus &amp; Familie</b></td><td>Fünfzig Jahre, die Menschen, offene Stellen, Anreise, Kontakt</td><td>Jobs, Gastgeber-Text</td></tr>
+      </tbody></table></div>
+    <div class="drei" style="margin-top:clamp(30px,3.6vw,52px)">
+      <div data-r><h3 class="d3">Leiste und Buchen</h3><p style="margin-top:10px">Schmale Insel in Tannengrün, die Tannen und der Name gross, sechs Menüpunkte, «Buchen» immer erreichbar. Das Buchungsfenster fragt Datum und Gäste und gibt beides an das Buchungssystem des Hauses weiter. Geprüft: Unter der Nummer 11517 liegen Doldenhorn und Ruedihus gemeinsam, der Gast wählt dort das Haus.</p></div>
+      <div data-r style="--i:1"><h3 class="d3">Tisch, Spa, Fest</h3><p style="margin-top:10px">Einen Tisch reserviert man heute per Telefon oder Mail. Das bleibt so, mit grossem Knopf. Spa-Termine gehen an spa@doldenhorn.ch, Feste und Seminare an event@doldenhorn.ch. Kein Weg führt auf die alte Seite.</p></div>
+      <div data-r style="--i:2"><h3 class="d3">Fuss</h3><p style="margin-top:10px">Gross der Satz «Zu Gast – bei Freunden», darunter die vier Häuser der Familie als runde Karten mit echtem Foto und «Zum Haus»: Waldhotel Doldenhorn, Landgasthof Ruedihus, Berghotel Gasterntal und Carlton-Europe. Dazu der Hinweis «Designstudie von Tasty Studios, nicht die offizielle Website». Impressum und Datenschutz habe ich unter den 96 gesammelten Seiten nicht gefunden, also gibt es hier nichts zu übernehmen.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ Bildauswahl ============ -->
+<section class="fl fl--hell" id="bilder">
+  <div class="w">
+    <div class="kopfzeile">
+      <h2 class="d2" data-r>Die Bildauswahl,<br><span class="ton">jedes mit Datei und Herkunft.</span></h2>
+      <p class="lauf" data-r style="--i:1">47 Bilder aus drei Quellen: Mediathek der Website, Datenbank von Schweiz Tourismus (bis 5760 px, die schärfsten) und die Fotos, die das Haus bei Booking eingestellt hat. Fotos von Gästen bleiben draussen. Mehrere Bilder der Mediathek tragen den Namen des Fotografen Adrian Ehrbar, das Haus müsste die Nutzung bestätigen.</p>
+    </div>
+    <div id="auswahl"></div>
+
+    <div class="zwei zwei--o" style="margin-top:clamp(36px,4vw,60px)">
+      <div data-r>
+        <h3 class="d3">Was fehlt</h3>
+        <p style="margin-top:10px">Fotos der Gerichte mit Namen. Der Käse- und Dessertwagen. Das Bistro selbst als Raum. Terrasse und Park mit den Bächen. Ein Bild des ganzen Teams. Ein aktuelles Familienbild in voller Grösse.</p>
+        <p class="klein">Ein Film des Hauses (Restaurant, Flamme in der Küche) ist beschädigt angekommen: von knapp 16 Sekunden lassen sich nur die ersten knapp 7 abspielen. Die übrigen elf laufen ganz durch.</p>
+      </div>
+      <div data-r style="--i:1">
+        <h3 class="d3">Was in der Mediathek liegt und nicht vom Haus ist</h3>
+        <p style="margin-top:10px">Zwischen den echten Fotos liegen gekaufte Bilder und Reste der Vorlage: Teller, Cocktails, Sushi, eine Skyline, fremde Gesichter als Gästestimmen. Sie kommen nicht auf die Seite.</p>
+        <div class="vier" style="margin-top:14px"><span class="frei v-11"><img src="assets/konzept/x-1.webp" alt="" loading="lazy"></span><span class="frei v-11"><img src="assets/konzept/x-2.webp" alt="" loading="lazy"></span><span class="frei v-11"><img src="assets/konzept/x-3.webp" alt="" loading="lazy"></span><span class="frei v-11"><img src="assets/konzept/x-4.webp" alt="" loading="lazy"></span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ Deine Wahl ============ -->
+<section class="fl fl--nacht" id="entscheide">
+  <div class="w">
+    <div class="kopfzeile">
+      <h2 class="d2" data-r style="color:#fff">Sechs Fragen an dich,<br><span class="ton">dann baue ich.</span></h2>
+      <p class="lauf" data-r style="--i:1">Antworte einfach mit Nummer und Buchstabe, zum Beispiel «1 A, 2 A, 3 Schrift 1». Was du nicht beantwortest, baue ich so, wie ich es oben vorgeschlagen habe.</p>
+    </div>
+    <div data-r>
+      <div class="frage"><b>1</b><div><h3>Farbwelt: A Tanne oder B Arve?</h3><p>Mein Vorschlag: A.</p></div></div>
+      <div class="frage"><b>2</b><div><h3>Erster Moment: A Näherkommen oder B Streifen?</h3><p>Mein Vorschlag: A.</p></div></div>
+      <div class="frage"><b>3</b><div><h3>Titelschrift: welche der fünf?</h3><p>Mein Vorschlag: Nummer 1, sie ist am kräftigsten und am besten lesbar. Soll die Seite dem feineren Namen aus dem Druck folgen: Nummer 4. Am stillsten ist Nummer 3, die Schrift der Speisekarte.</p></div></div>
+      <div class="frage"><b>4</b><div><h3>Häuser im Fuss: vier.</h3><p>Von dir am 8. Oktober entschieden: Waldhotel Doldenhorn, Landgasthof Ruedihus, Berghotel Gasterntal in Selden und Carlton-Europe. Das Berghotel nennt sich selbst «ein Betrieb des Waldhotel Doldenhorn und Landgasthof Ruedihus Kandersteg», die Familie zeigt es auf ihrer Startseite und auf der Rückseite des Magazins neben den beiden anderen.</p></div></div>
+      <div class="frage"><b>5</b><div><h3>Gerichte ohne Foto: nur Karte oder Platzhalter erzeugen?</h3><p>Ich baue die Karte als Blatt ohne Tellerbilder. Erzeugte Platzhalter nur auf dein Wort: zuerst vier Proben, Guthaben vorher und nachher genannt.</p></div></div>
+      <div class="frage"><b>6</b><div><h3>Die Namen der Mitarbeitenden als Laufband: ja oder nein?</h3><p>Sie stehen so im Magazin des Hauses. Auf einer Studie für das Haus selbst finde ich es richtig. Wenn dir das zu persönlich ist, laufen dort nur Aufgaben und Dienstjahre.</p></div></div>
+    </div>
+    <div class="zwei zwei--o" style="margin-top:clamp(34px,4vw,56px)">
+      <div data-r><h3 class="d3" style="color:#fff">Sätze von mir</h3><p style="margin-top:10px">Golden hinterlegt sind die drei Fragen an den Gast. Von mir sind auch die fünf Namen der Stationen («Ankommen», «Zimmer», «Spa», «Zu Tisch», «Am Morgen»). Alle Überschriften dieses Boards sind für dich geschrieben und kommen nicht auf die Seite. Sätze in «Guillemets» sind wörtlich vom Haus oder aus der genannten Quelle, nur ß steht als ss. Ausgenommen sind Beschriftungen von Knöpfen wie «Buchen».</p></div>
+      <div data-r style="--i:1"><h3 class="d3" style="color:#fff">Wo das Material sich widerspricht</h3><p style="margin-top:10px">Seminare für 300 Personen (Website) oder 200 (Flyer 2026): ich nehme 200. Küchenfest CHF 75.00 (Website) oder 80.00 (Magazin): ich nehme 80.00. Die Ruhetage der Restaurants stehen an drei Stellen verschieden, die müsste das Haus bestätigen. Zimmerzahl und An- und Abreisezeit habe ich im Material des Hauses nicht gefunden, also stehen sie nicht auf der Seite. Den Guide Michelin nennen nur andere, dafür setze ich kein Zeichen.</p></div>
+    </div>
+    <p class="fuss">Konzept-Board · Tasty Studios · 8. Oktober 2026 · nur lokal · Port 8916</p>
+  </div>
+</section>
+
+</main>
+
+<script>
+(function(){
+  var doc=document, $=function(s,r){return (r||doc).querySelector(s)}, $$=function(s,r){return [].slice.call((r||doc).querySelectorAll(s))};
+
+  /* Einblenden, sobald ein Stück ins Bild rückt */
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('da');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px'});
+  $$('[data-r]').forEach(function(el){io.observe(el)});
+  setTimeout(function(){$$('[data-r]').forEach(function(el){var r=el.getBoundingClientRect();if(r.top<innerHeight)el.classList.add('da')})},400);
+
+  /* Auftakt-Proben: laufen einmal, wenn sie im Bild sind, und auf Knopfdruck noch einmal */
+  function spiel(p){p.classList.remove('laeuft');void p.offsetWidth;p.classList.add('laeuft')}
+  var po=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){spiel(e.target);po.unobserve(e.target)}})},{threshold:.6});
+  $$('[data-probe]').forEach(function(p){po.observe(p)});
+  $$('[data-nochmal]').forEach(function(b){b.addEventListener('click',function(){spiel($('[data-probe]',b.parentNode))})});
+
+  /* Frage «Zu wie vielen reisen Sie?»: Zimmer, die nicht passen, verblassen */
+  var pers=$('[data-personen]'), stand=$('[data-stand]'), zi=$$('[data-zimmer] > div');
+  function waehle(n){
+    var k=0; zi.forEach(function(z){var ok=n>=+z.dataset.von&&n<=+z.dataset.bis; z.style.opacity=ok?1:.22; z.style.transition='opacity .5s'; if(ok)k++});
+    stand.textContent=(k===1?'Es passt 1 von 4 Zimmern.':'Es passen '+k+' von 4 Zimmern.');
+    $$('button',pers).forEach(function(b){b.setAttribute('aria-pressed',String(+b.textContent===n))});
+  }
+  pers.addEventListener('click',function(e){if(e.target.tagName==='BUTTON')waehle(+e.target.textContent)}); waehle(2);
+
+  /* Wärme-Leiter: Angaben wörtlich von der Seite «Saunas» des Hauses */
+  var S={'90°':['Finnische Sauna','Etwa 90 °C, Luftfeuchtigkeit bis 15 %. Eine Sitzung dauert 8 bis 12 Minuten.'],
+         '75°':['Kräutersauna','Ätherische Öle und Kräuter. «Die Temperatur kann etwa 75 °C erreichen.»'],
+         '65°':['Arven Bio Sauna','«Die Zirbelkiefer (Arve) ist die Königin der Alpen.» Milde 65 °C.'],
+         '50°':['Heu Sauna','«Die getrockneten Gräser werden auf etwa 50 °C erhitzt.»'],
+         '45°':['Dampfbad','45 °C bei einer Luftfeuchtigkeit von 80 bis 100 %.']};
+  var le=$('[data-leiter]');
+  le.addEventListener('click',function(e){var b=e.target; if(b.tagName!=='BUTTON')return;
+    $$('button',le).forEach(function(x){x.setAttribute('aria-pressed',String(x===b))});
+    $('[data-ln]').textContent=S[b.textContent][0]; $('[data-lt]').textContent=S[b.textContent][1]});
+
+  /* Laufband der Namen: wörtlich aus dem Hausmagazin Nr. 69, Seite 4 */
+  var N=[['Anne Maeder','Senior Gastgeberin · 50 Jahre'],['René F. Maeder','Senior Gastgeber · 50 Jahre'],['Mile Knezevic','Chef de Service · 37½ Jahre'],['Marzena Michalek','Receptionsmitarbeiterin · 17 Jahre'],['Daniela Veloso','Servicemitarbeiterin · 16 Jahre'],['Vitor Marques Veloso','Hausmeister · 16 Jahre'],['Anabela Azevedo','Gouvernante · 11 Jahre'],['Patric Maeder','Gastgeber · 10 Jahre'],['Bruno Vieira','Küchenchef · 7½ Jahre'],['Marko Malinic','Servicemitarbeiter · 7½ Jahre'],['Riana Maeder','Gastgeberin / Events · 6 Jahre'],['Olga Sieroszewska','Direktionsassistentin · 6 Jahre'],['Helene Zurbrügg','Sekretärin · 6 Jahre']];
+  var h=N.map(function(n){return '<span>'+n[0]+'<small>'+n[1]+'</small></span>'}).join('');
+  $('[data-band]').innerHTML=h+h;
+
+  /* Bildauswahl aus herkunft.json */
+  var T=[['Haus und Ankunft',{'anflug-1':'Luftbild, weit','anflug-2':'Luftbild, mittel','anflug-3':'Luftbild, nah','haus-wiese':'Haus von der Wiese','haus-nacht':'Haus am Abend'}],
+         ['Ankommen',{'lobby':'Halle mit Galerie','kamin':'Kamin','reception':'Empfang mit Tannen','arvengang':'Gang aus Arvenholz','feuer':'Kaminfeuer (Standbild Film)','lounge':'Regal an der Bar'}],
+         ['Zimmer',{'z-economy':'Economy','z-ambiance':'Ambiance','z-junior':'Junior Suite','z-suite':'Suite','z-aussicht':'Blick ins Tal','z-neu':'Neues Zimmer (Booking)'}],
+         ['Küche',{'salonbleu':'Salon bleu','gruenersaal':'Grüner Saal','tisch':'Tisch mit Gemälde','wintergarten':'Wintergarten','burestube':'Burestube','fruehstueck':'Frühstück','pass':'Am Pass','weinkeller':'Weinkeller','snooker':'Snooker Lounge','gedeck':'Gedeck','gericht-a':'Gericht, ohne Namen','gericht-b':'Gericht, ohne Namen'}],
+         ['Spa',{'bad':'Hallenbad','bad-bogen':'Bad mit Bogenfenstern','chillout':'Chillout Lounge','sauna':'Sauna','arvensauna':'Bio Arven Sauna','kraeuter':'Sauna, ohne Namen','eisgrotte':'Eisgrotte','salzarium':'Salzarium','massage':'Massage','ruhe':'Ruheliegen'}],
+         ['Feste, Familie, Tal',{'saal':'Neuer Saal','hochzeit':'Hochzeitstafel','seminar':'Seminarraum','familie-b':'Familie Maeder','familie':'Familienbild der Website','wiese':'Blumenwiese','tal':'Tal mit Wasserfall','bach':'Bach'}]];
+  fetch('assets/konzept/herkunft.json').then(function(r){return r.json()}).then(function(H){
+    var out='';
+    T.forEach(function(t){
+      out+='<div class="thema"><h3 class="d3">'+t[0]+'</h3><div class="bogen">';
+      Object.keys(t[1]).forEach(function(k){var v=H[k]; if(!v)return;
+        var woher=v.datei.indexOf('myswitzerland')>-1?'Schweiz Tourismus':v.datei.indexOf('booking')>-1?'Booking, vom Haus':'Mediathek der Website';
+        out+='<figure><div class="b"><img src="assets/konzept/'+k+'.webp" alt="" loading="lazy"></div><figcaption><b>'+t[1][k]+'</b>'+woher+' · '+v.original[0]+' × '+v.original[1]+'<br><span>'+v.datei.split('/').pop()+'</span></figcaption></figure>'});
+      out+='</div></div>'});
+    $('#auswahl').innerHTML=out;
+  });
+})();
+</script>
+</body>
+</html>
